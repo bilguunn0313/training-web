@@ -57,8 +57,8 @@ const ITEM_TYPE_CONFIG: Record<
   drink: {
     label: "Уух зүйл",
     icon: GlassWater,
-    accent: "text-sky-600 bg-sky-50 border-sky-200",
-    bg: "bg-sky-50",
+    accent: "text-brand-600 bg-brand-50 border-brand-200",
+    bg: "bg-brand-50",
   },
 };
 

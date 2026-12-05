@@ -6,17 +6,20 @@ import { NextRequest, NextResponse } from "next/server";
 // app, тусдаа build, тусдаа PM2 process хэрэггүй — ялгааг зөвхөн Host
 // толгойгоор хийнэ.
 //
-// Хоёр чиглэлд хатуу тусгаарлана:
-//   1. Kiosk subdomain ЗӨВХӨН kiosk харуулна. Ямар ч зам ирсэн /kiosk руу
-//      чиглүүлнэ — таблет дээр хаяг руу гар хүрсэн ч 404 гарахгүй.
-//   2. Үндсэн домэйн дээр /kiosk ХААЛТТАЙ. Эс тэгвэл нэвтрэлтгүй хуудас
-//      training.cosmotrade.mn/kiosk дээр ил гарч, нэг хуудас хоёр хаягтай
-//      болно.
+//   1. menu.* subdomain ЗӨВХӨН нийтийн хоолны цэсийг (/menu) харуулна. Ямар
+//      ч зам ирсэн /menu руу rewrite — хаяг өөрчлөгдөхгүй.
+//   2. Kiosk (санал хураалт) ТҮР НУУГДСАН: тогоочид хэцүү байсан тул болиулсан.
+//      Код устгаагүй — буцааж асаах бол MENU_HOST_PATH-ийг KIOSK_PATH болгоно.
+//      Үндсэн домэйн дээр /kiosk хаалттай хэвээр.
 //
 // rewrite (redirect биш) учир subdomain дээрх хаяг өөрчлөгдөхгүй.
 
-const KIOSK_HOST_PREFIX = "menu.";
+const MENU_HOST_PREFIX = "menu.";
+const PUBLIC_MENU_PATH = "/menu";
 const KIOSK_PATH = "/kiosk";
+
+/** menu.* subdomain-ийн харуулах хуудас. */
+const MENU_HOST_PATH = PUBLIC_MENU_PATH;
 
 // Өргөтгөлтэй зам = статик файл (зураг, лого, шрифт). Эдгээрийг хөндөхгүй.
 // Энэ шалгалтыг matcher-ийн оронд энд хийсэн: matcher нь МӨР бөгөөд доторх
@@ -34,11 +37,11 @@ export function middleware(req: NextRequest) {
 
   if (STATIC_FILE.test(pathname)) return NextResponse.next();
 
-  if (host.startsWith(KIOSK_HOST_PREFIX)) {
-    if (pathname === KIOSK_PATH) return NextResponse.next();
+  if (host.startsWith(MENU_HOST_PREFIX)) {
+    if (pathname === MENU_HOST_PATH) return NextResponse.next();
 
     const url = req.nextUrl.clone();
-    url.pathname = KIOSK_PATH;
+    url.pathname = MENU_HOST_PATH;
     url.search = "";
     return NextResponse.rewrite(url);
   }

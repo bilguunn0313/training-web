@@ -15,7 +15,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Save, Plus, Upload, X, Video, Trash2 } from "lucide-react";
+import { Save, Plus, Upload, X, Video, Trash2, Lightbulb } from "lucide-react";
 import { toast } from "sonner";
 import { lessonAPI } from "@/lib/lesson";
 import { Lesson } from "@/types/schema.types";
@@ -503,15 +503,15 @@ export function CreateEditLessonDialog({
               </div>
 
               {videoFile && (
-                <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                <div className="bg-brand-50 border border-brand-200 rounded-lg p-4">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <Upload className="h-4 w-4 text-blue-600" />
+                      <Upload className="h-4 w-4 text-brand-600" />
                       <div>
-                        <p className="text-sm font-medium text-blue-900">
+                        <p className="text-sm font-medium text-brand-900">
                           {videoFile.name}
                         </p>
-                        <p className="text-xs text-blue-700">
+                        <p className="text-xs text-brand-700">
                           {(videoFile.size / (1024 * 1024)).toFixed(2)} MB
                           {videoDuration &&
                             ` • ${Math.floor(parseInt(videoDuration) / 60)} мин ${parseInt(videoDuration) % 60} сек`}
@@ -596,16 +596,16 @@ export function CreateEditLessonDialog({
                     {pendingPdfFiles.map((file, index) => (
                       <div
                         key={index}
-                        className="bg-blue-50 border border-blue-200 rounded-lg p-3"
+                        className="bg-brand-50 border border-brand-200 rounded-lg p-3"
                       >
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-2">
-                            <Upload className="h-4 w-4 text-blue-600" />
+                            <Upload className="h-4 w-4 text-brand-600" />
                             <div>
-                              <p className="text-sm font-medium text-blue-900">
+                              <p className="text-sm font-medium text-brand-900">
                                 {file.name}
                               </p>
-                              <p className="text-xs text-blue-700">
+                              <p className="text-xs text-brand-700">
                                 {(file.size / (1024 * 1024)).toFixed(2)} MB
                               </p>
                             </div>
@@ -682,9 +682,10 @@ export function CreateEditLessonDialog({
           </div>
           {/* Note for new lessons */}
           {!isEdit && (
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-              <p className="text-sm text-blue-800">
-                💡 <strong>Анхаар:</strong> Хичээл нь зөвхөн PDF, зөвхөн видео, эсвэл хоёуланд нь агуулгатай байж болно. Сонгосон файлууд хичээл үүсгэсний дараа автоматаар хуулагдана.
+            <div className="bg-brand-50 border border-brand-200 rounded-lg p-4">
+              <p className="flex gap-2 text-sm text-brand-800">
+                <Lightbulb className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden />
+                <span><strong>Анхаар:</strong> Хичээл нь зөвхөн PDF, зөвхөн видео, эсвэл хоёуланд нь агуулгатай байж болно. Сонгосон файлууд хичээл үүсгэсний дараа автоматаар хуулагдана.</span>
               </p>
             </div>
           )}

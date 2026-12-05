@@ -1,11 +1,18 @@
 import api from "./axios";
-import { MealSession } from "@/types/schema.types";
+import {
+  MealSession,
+  MenuCategory,
+  MenuShifts,
+  PublicWeekMenu,
+  WeekMenu,
+  WeekMenuDay,
+} from "@/types/schema.types";
 
 interface MenuItemPayload {
   name: string;
   description?: string | null;
   imageUrl?: string | null;
-  itemType: "meal_1" | "meal_2" | "drink";
+  itemType: MenuCategory;
   mealSession?: MealSession;
   ingredients?: string | null;
   calories?: number | null;
@@ -72,5 +79,42 @@ export const menuAPI = {
   removeKioskTap: async (date: string, session: MealSession) => {
     const res = await api.delete(`/menu/kiosk-tap/${date}/${session}`);
     return res.data;
+  },
+  // ─── 7 хоногийн цэс (админ) ───────────────────────────────────────
+  // date нь 7 хоногийн аль ч өдөр байж болно — сервер Даваа руу шилжүүлнэ.
+  getWeek: async (date: string): Promise<WeekMenu> => {
+    const res = await api.get(`/menu/week/${date}`);
+    return res.data.data;
+  },
+  saveWeek: async (
+    date: string,
+    data: { days: WeekMenuDay[]; shifts: MenuShifts }
+  ): Promise<WeekMenu> => {
+    const res = await api.put(`/menu/week/${date}`, data);
+    return res.data.data;
+  },
+};
+
+// ─── Нийтийн цэс (нэвтрэлтгүй) ─────────────────────────────────────
+//
+// ⚠️ @/lib/axios-ийг ЗОРИУДААР ашиглаагүй: тэр нь token хавсаргаж, 401
+// ирвэл /login руу шиддэг. Нийтийн цэс хэнд ч, ямар ч төлөвт нээгдэх ёстой.
+
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+
+export const publicMenuAPI = {
+  /** Аль 7 хоногийг харуулахыг сервер шийднэ (утасны цаг буруу байж болно). */
+  getWeek: async (): Promise<PublicWeekMenu> => {
+    let res: Response;
+    try {
+      res = await fetch(`${API_BASE}/public/menu/week`, { cache: "no-store" });
+    } catch {
+      throw new Error("Сүлжээтэй холбогдож чадсангүй");
+    }
+    const body = await res.json().catch(() => null);
+    if (!res.ok || !body?.success) {
+      throw new Error(body?.message || `Алдаа гарлаа (${res.status})`);
+    }
+    return body.data as PublicWeekMenu;
   },
 };

@@ -62,7 +62,7 @@ export function EnrollCourseDialog({
         </DialogHeader>
 
         <div className="py-4">
-          <div className="bg-blue-50 rounded-lg p-4 mb-4">
+          <div className="bg-brand-50 rounded-lg p-4 mb-4">
             <h3 className="font-semibold text-gray-900 mb-2">{course.title}</h3>
             {course.description && (
               <p className="text-sm text-gray-600 mb-3">{course.description}</p>

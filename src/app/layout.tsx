@@ -1,13 +1,20 @@
 import type { Metadata } from "next";
-import { Nunito } from "next/font/google";
+import { IBM_Plex_Sans, Roboto } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "sonner";
 import Providers from "@/components/Providers";
 
-const nunito = Nunito({
-  subsets: ["latin", "cyrillic"],
-  variable: "--font-nunito",
-  weight: ["300", "400", "500", "600", "700", "800"],
+// Брэндийн гарын авлагын фонт: гарчиг IBM Plex Sans, үндсэн текст Roboto.
+// Монгол Ө, Ү үсэг cyrillic-ext дотор байдаг тул тэр subset заавал хэрэгтэй.
+const roboto = Roboto({
+  subsets: ["latin", "cyrillic", "cyrillic-ext"],
+  variable: "--font-roboto",
+  display: "swap",
+});
+
+const plex = IBM_Plex_Sans({
+  subsets: ["latin", "cyrillic", "cyrillic-ext"],
+  variable: "--font-plex",
   display: "swap",
 });
 
@@ -22,7 +29,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="mn" className={nunito.variable}>
+    <html lang="mn" className={`${roboto.variable} ${plex.variable}`}>
       <body>
         <Providers>
           {children}

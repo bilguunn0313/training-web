@@ -309,19 +309,19 @@ const CourseDetailPage = () => {
 
         {/* Enrollment Banner - Show if not enrolled and not owner */}
         {!enrollmentLoading && !canAccessContent && (
-          <div className="mb-6 bg-gradient-to-r from-blue-600 to-blue-700 rounded-lg p-6 text-white">
+          <div className="mb-6 bg-gradient-to-r from-brand-600 to-brand-700 rounded-lg p-6 text-white">
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
               <div>
                 <h2 className="text-xl font-bold mb-1">
                   Энэ сургалтанд хамрагдах
                 </h2>
-                <p className="text-blue-100">
+                <p className="text-brand-100">
                   Хамрагдсанаар та бүх хичээлүүдэд хандах боломжтой болно
                 </p>
               </div>
               <Button
                 onClick={() => setShowEnrollDialog(true)}
-                className="bg-white text-blue-600 hover:bg-blue-50 font-semibold px-6"
+                className="bg-white text-brand-600 hover:bg-brand-50 font-semibold px-6"
               >
                 Хамрагдах
               </Button>
@@ -528,8 +528,8 @@ const CourseDetailPage = () => {
                     Хугацаа
                   </div>
                 </div>
-                <div className="text-center p-3 md:p-4 bg-purple-50 rounded-lg">
-                  <User className="mx-auto mb-2 text-purple-600" size={20} />
+                <div className="text-center p-3 md:p-4 bg-brand-50 rounded-lg">
+                  <User className="mx-auto mb-2 text-brand" size={20} strokeWidth={1.5} />
                   <div className="text-xs md:text-sm font-medium text-foreground truncate px-1">
                     {user?.name || "Багш"}
                   </div>

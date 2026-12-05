@@ -221,8 +221,8 @@ export default function TemperaturePage() {
             >
               <ArrowLeft className="h-4 w-4" />
             </Link>
-            <div className="w-9 h-9 rounded-lg bg-cyan-50 flex items-center justify-center">
-              <Thermometer className="h-5 w-5 text-cyan-600" />
+            <div className="w-9 h-9 rounded-control bg-brand-100 flex items-center justify-center">
+              <Thermometer className="h-5 w-5 text-brand" strokeWidth={1.5} />
             </div>
             <div>
               <h1 className="text-xl font-semibold tracking-tight">

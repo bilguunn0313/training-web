@@ -122,7 +122,7 @@ export default function SubjectCoursesPage() {
                       className="bg-card rounded-xl border border-border shadow-sm overflow-hidden hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
                       onClick={() => router.push(`/course/${course.id}`)}
                     >
-                      <div className="aspect-video bg-gradient-to-br from-blue-500 to-purple-600 relative overflow-hidden">
+                      <div className="aspect-video bg-gradient-to-br from-brand-500 to-brand-800 relative overflow-hidden">
                         {course.thumbnail_url ? (
                           <img
                             src={getFullUrl(course.thumbnail_url)}

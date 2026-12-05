@@ -27,7 +27,7 @@ const CourseCard = ({ course, onClick }: CourseCardProps) => {
     >
       {/* Thumbnail */}
       <div className="relative">
-        <div className="w-full aspect-video bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center overflow-hidden">
+        <div className="w-full aspect-video bg-gradient-to-br from-brand-500 to-brand-800 flex items-center justify-center overflow-hidden">
           {course.thumbnail_url ? (
             <img
               src={getFullUrl(course.thumbnail_url)}

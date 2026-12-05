@@ -1,6 +1,12 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { DailyMenu, MealSession, MenuCount } from "@/types/schema.types";
-import { menuAPI } from "@/lib/menu";
+import {
+  DailyMenu,
+  MealSession,
+  MenuCount,
+  MenuShifts,
+  WeekMenuDay,
+} from "@/types/schema.types";
+import { menuAPI, publicMenuAPI } from "@/lib/menu";
 
 export function useTodayMenu() {
   const query = useQuery({
@@ -104,4 +110,47 @@ export function useMenuCount(date: string | null) {
       await query.refetch();
     },
   };
+}
+
+/**
+ * Нийтийн 7 хоногийн цэс (нэвтрэлтгүй).
+ *
+ * Админ цэс засвал нээлттэй байгаа утсан дээр ч шинэчлэгдэх ёстой:
+ * буцаж ороход (focus) болон 5 минут тутамд дахин татна.
+ */
+export function usePublicWeekMenu() {
+  return useQuery({
+    queryKey: ["public-week-menu"],
+    queryFn: publicMenuAPI.getWeek,
+    staleTime: 60_000,
+    refetchInterval: 5 * 60_000,
+    refetchOnWindowFocus: true,
+    retry: 1,
+  });
+}
+
+/** Админы засварлах 7 хоног. date — 7 хоногийн аль ч өдөр. */
+export function useWeekMenu(date: string) {
+  return useQuery({
+    queryKey: ["week-menu", date],
+    queryFn: () => menuAPI.getWeek(date),
+    // Засварлаж байх үед дахин татвал бичсэн зүйл дарагдана.
+    refetchOnWindowFocus: false,
+  });
+}
+
+export function useSaveWeekMenu() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (args: {
+      date: string;
+      days: WeekMenuDay[];
+      shifts: MenuShifts;
+    }) => menuAPI.saveWeek(args.date, { days: args.days, shifts: args.shifts }),
+    onSuccess: (saved) => {
+      queryClient.setQueryData(["week-menu", saved.weekStart], saved);
+      queryClient.invalidateQueries({ queryKey: ["public-week-menu"] });
+    },
+  });
 }

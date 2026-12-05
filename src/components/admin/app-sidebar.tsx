@@ -1,13 +1,6 @@
 "use client";
 
 import * as React from "react";
-import {
-  IconDashboard,
-  IconUsers,
-  IconBook,
-  IconVideo,
-  IconFolderOpen,
-} from "@tabler/icons-react";
 
 import { NavMain } from "@/components/nav-main";
 import { NavUser } from "@/components/nav-user";
@@ -20,8 +13,8 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
-import Image from "next/image";
-import { ArrowLeft } from "lucide-react";
+import { LogoMark } from "@/components/brand/LogoMark";
+import { ArrowLeft, LayoutDashboard, Users, BookOpen, Video, FolderOpen } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 const data = {
@@ -29,27 +22,27 @@ const data = {
     {
       title: "Dashboard",
       url: "/admin/dashboard",
-      icon: IconDashboard,
+      icon: LayoutDashboard,
     },
     {
       title: "Users",
       url: "/admin/users",
-      icon: IconUsers,
+      icon: Users,
     },
     {
       title: "Courses",
       url: "/admin/courses",
-      icon: IconBook,
+      icon: BookOpen,
     },
     {
       title: "Lessons",
       url: "/admin/lessons",
-      icon: IconVideo,
+      icon: Video,
     },
     {
       title: "Subjects",
       url: "/admin/subjects",
-      icon: IconFolderOpen,
+      icon: FolderOpen,
     },
   ],
 };
@@ -66,13 +59,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
               className="data-[slot=sidebar-menu-button]:!p-1.5"
             >
               <a href="/course">
-                <Image
-                  src="/cosmo-logo.png"
-                  alt="Cosmo"
-                  width={24}
-                  height={24}
-                  className="!size-5"
-                />
+                <LogoMark className="!size-5 text-brand" />
                 <div className="text-base font-semibold">
                   <ArrowLeft />
                 </div>

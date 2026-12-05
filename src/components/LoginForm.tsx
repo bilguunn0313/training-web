@@ -10,6 +10,8 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Loader2 } from "lucide-react";
+import { LogoMark } from "@/components/brand/LogoMark";
+import { Wordmark } from "@/components/brand/Wordmark";
 import { UseFormReturn } from "react-hook-form";
 
 interface LoginFormProps {
@@ -26,7 +28,7 @@ export function LoginForm({ form, onSubmit, className }: LoginFormProps) {
           <form onSubmit={form.handleSubmit(onSubmit)} className="p-6 md:p-8">
             <FieldGroup>
               <div className="flex flex-col items-center gap-2 text-center">
-                <h1 className="text-2xl font-bold">Нэвтрэх</h1>
+                <h1 className="text-2xl font-semibold">Нэвтрэх</h1>
                 <p className="text-muted-foreground text-balance">
                   odooERP-ын эрхээр нэвтэрнэ үү!
                 </p>
@@ -92,12 +94,9 @@ export function LoginForm({ form, onSubmit, className }: LoginFormProps) {
               </Field>
             </FieldGroup>
           </form>
-          <div className="relative hidden md:flex items-center justify-center p-10 bg-brand-900">
-            <img
-              src="/cosmo-logo.png"
-              alt="Logo"
-              className=" object-contain dark:brightness-[0.9] dark:grayscale"
-            />
+          <div className="relative hidden md:flex items-center justify-center overflow-hidden p-10 bg-brand-500">
+            <LogoMark className="pointer-events-none absolute -right-16 -bottom-14 w-72 text-white/[0.06]" />
+            <Wordmark className="relative text-[44px] text-white" />
           </div>
         </CardContent>
       </Card>

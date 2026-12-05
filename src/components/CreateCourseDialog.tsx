@@ -127,7 +127,7 @@ export function CreateCourseDialog({ onSuccess }: CreateCourseDialogProps) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button className="bg-blue-600 hover:bg-blue-700">
+        <Button className="bg-brand-600 hover:bg-brand-700">
           <Plus className="mr-2 h-4 w-4" />
           Сургалт үүсгэх
         </Button>

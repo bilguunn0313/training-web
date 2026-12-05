@@ -166,7 +166,7 @@ export function PdfUploadZone({
           variant="outline"
           onClick={() => fileInputRef.current?.click()}
           disabled={uploading}
-          className="w-full h-24 border-2 border-dashed hover:border-blue-500 hover:bg-blue-50"
+          className="w-full h-24 border-2 border-dashed hover:border-brand-500 hover:bg-brand-50"
         >
           {uploading ? (
             <>
@@ -175,7 +175,7 @@ export function PdfUploadZone({
             </>
           ) : (
             <div className="flex flex-col items-center gap-2">
-              <Upload className="h-8 w-8 text-blue-600" />
+              <Upload className="h-8 w-8 text-brand-600" />
               <span className="font-medium">PDF файл сонгох</span>
               <span className="text-xs text-gray-500">
                 Зөвхөн PDF файл (MAX 10MB)

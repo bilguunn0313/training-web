@@ -14,8 +14,8 @@ export default function StatsCard({
   value,
   icon: Icon,
   subtitle,
-  iconBgColor = "bg-brand-50",
-  iconColor = "text-brand-600",
+  iconBgColor = "bg-brand-100",
+  iconColor = "text-brand",
 }: StatsCardProps) {
   return (
     <div className="bg-card rounded-xl shadow-sm border border-border p-6">
@@ -27,7 +27,7 @@ export default function StatsCard({
             <p className="text-xs text-muted-foreground mt-1">{subtitle}</p>
           )}
         </div>
-        <div className={`${iconBgColor} ${iconColor} p-3 rounded-lg`}>
+        <div className={`${iconBgColor} ${iconColor} p-3 rounded-control`}>
           <Icon className="w-8 h-8" />
         </div>
       </div>

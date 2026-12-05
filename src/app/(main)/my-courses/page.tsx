@@ -159,7 +159,7 @@ export default function MyCoursesPage() {
             size="sm"
             onClick={() => router.push(`/my-courses/${course.id}/students`)}
             title="Суралцагчид харах"
-            className="text-blue-600 hover:text-blue-700 hover:bg-blue-50"
+            className="text-brand-600 hover:text-brand-700 hover:bg-brand-50"
           >
             <Users className="h-4 w-4" />
           </Button>
@@ -229,8 +229,8 @@ export default function MyCoursesPage() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
             <div className="bg-card rounded-xl shadow-sm border border-border p-4">
               <div className="flex items-center gap-3">
-                <div className="p-2 bg-brand-50 rounded-lg">
-                  <BookOpen className="h-5 w-5 text-brand-600" />
+                <div className="p-2 bg-brand-100 rounded-control">
+                  <BookOpen className="h-5 w-5 text-brand" strokeWidth={1.5} />
                 </div>
                 <div>
                   <p className="text-2xl font-bold text-foreground">
@@ -242,8 +242,8 @@ export default function MyCoursesPage() {
             </div>
             <div className="bg-card rounded-xl shadow-sm border border-border p-4">
               <div className="flex items-center gap-3">
-                <div className="p-2 bg-green-100 rounded-lg">
-                  <Eye className="h-5 w-5 text-green-600" />
+                <div className="p-2 bg-brand-100 rounded-control">
+                  <Eye className="h-5 w-5 text-brand" strokeWidth={1.5} />
                 </div>
                 <div>
                   <p className="text-2xl font-bold text-foreground">
@@ -255,8 +255,8 @@ export default function MyCoursesPage() {
             </div>
             <div className="bg-card rounded-xl shadow-sm border border-border p-4">
               <div className="flex items-center gap-3">
-                <div className="p-2 bg-purple-100 rounded-lg">
-                  <Users className="h-5 w-5 text-purple-600" />
+                <div className="p-2 bg-brand-100 rounded-control">
+                  <Users className="h-5 w-5 text-brand" strokeWidth={1.5} />
                 </div>
                 <div>
                   <p className="text-2xl font-bold text-foreground">

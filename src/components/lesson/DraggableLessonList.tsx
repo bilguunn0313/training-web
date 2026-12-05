@@ -154,9 +154,9 @@ export function DraggableLessonList({
             {showDropIndicator &&
               draggedIndex !== null &&
               index < draggedIndex && (
-                <div className="absolute -top-1.5 left-0 right-0 h-0.5 bg-blue-600 rounded-full z-10">
-                  <div className="absolute left-0 top-1/2 -translate-y-1/2 w-2 h-2 bg-blue-600 rounded-full"></div>
-                  <div className="absolute right-0 top-1/2 -translate-y-1/2 w-2 h-2 bg-blue-600 rounded-full"></div>
+                <div className="absolute -top-1.5 left-0 right-0 h-0.5 bg-brand-600 rounded-full z-10">
+                  <div className="absolute left-0 top-1/2 -translate-y-1/2 w-2 h-2 bg-brand-600 rounded-full"></div>
+                  <div className="absolute right-0 top-1/2 -translate-y-1/2 w-2 h-2 bg-brand-600 rounded-full"></div>
                 </div>
               )}
 
@@ -177,12 +177,12 @@ export function DraggableLessonList({
                 }
                 ${
                   isDragging && !isBeingDragged
-                    ? "hover:border-blue-300 hover:bg-blue-50/50"
+                    ? "hover:border-brand-300 hover:bg-brand-50/50"
                     : "hover:border-gray-300"
                 }
                 ${
                   isDropTarget && !isBeingDragged
-                    ? "border-blue-400 bg-blue-50/30"
+                    ? "border-brand-400 bg-brand-50/30"
                     : "bg-white"
                 }
                 cursor-move
@@ -293,9 +293,9 @@ export function DraggableLessonList({
             {showDropIndicator &&
               draggedIndex !== null &&
               index > draggedIndex && (
-                <div className="absolute -bottom-1.5 left-0 right-0 h-0.5 bg-blue-600 rounded-full z-10">
-                  <div className="absolute left-0 top-1/2 -translate-y-1/2 w-2 h-2 bg-blue-600 rounded-full"></div>
-                  <div className="absolute right-0 top-1/2 -translate-y-1/2 w-2 h-2 bg-blue-600 rounded-full"></div>
+                <div className="absolute -bottom-1.5 left-0 right-0 h-0.5 bg-brand-600 rounded-full z-10">
+                  <div className="absolute left-0 top-1/2 -translate-y-1/2 w-2 h-2 bg-brand-600 rounded-full"></div>
+                  <div className="absolute right-0 top-1/2 -translate-y-1/2 w-2 h-2 bg-brand-600 rounded-full"></div>
                 </div>
               )}
           </div>

@@ -29,7 +29,7 @@ function SpecRow({ icon, label, value }: SpecField) {
   if (!value) return null;
   return (
     <div className="flex items-start gap-4 py-4 border-b border-gray-100 last:border-b-0">
-      <div className="flex-shrink-0 mt-0.5 w-9 h-9 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600">
+      <div className="flex-shrink-0 mt-0.5 w-9 h-9 rounded-lg bg-brand-50 flex items-center justify-center text-brand-600">
         {icon}
       </div>
       <div className="min-w-0 flex-1">
@@ -115,9 +115,9 @@ function ComputerSpecContent() {
   // Loading state
   if (loading) {
     return (
-      <div className="min-h-svh flex items-center justify-center bg-gradient-to-br from-slate-50 via-blue-50/40 to-slate-50">
+      <div className="min-h-svh flex items-center justify-center bg-gradient-to-br from-slate-50 via-brand-50/40 to-slate-50">
         <div className="flex flex-col items-center gap-3">
-          <Loader2 className="h-8 w-8 animate-spin text-blue-500" />
+          <Loader2 className="h-8 w-8 animate-spin text-brand-500" />
           <p className="text-sm text-gray-400 font-medium">Уншиж байна...</p>
         </div>
       </div>
@@ -127,7 +127,7 @@ function ComputerSpecContent() {
   // Error / not found state
   if (error || !spec) {
     return (
-      <div className="min-h-svh flex items-center justify-center bg-gradient-to-br from-slate-50 via-blue-50/40 to-slate-50 px-4">
+      <div className="min-h-svh flex items-center justify-center bg-gradient-to-br from-slate-50 via-brand-50/40 to-slate-50 px-4">
         <div className="text-center max-w-sm">
           <div className="w-16 h-16 rounded-2xl bg-red-50 flex items-center justify-center mx-auto mb-5">
             <AlertCircle className="h-8 w-8 text-red-400" />
@@ -162,15 +162,15 @@ function ComputerSpecContent() {
   const hasAnySpec = specFields.some((f) => f.value);
 
   return (
-    <div className="min-h-svh bg-gradient-to-br from-slate-50 via-blue-50/40 to-slate-50">
+    <div className="min-h-svh bg-gradient-to-br from-slate-50 via-brand-50/40 to-slate-50">
       {/* Header band */}
-      <div className="bg-gradient-to-r from-blue-500 via-blue-600 to-blue-700 px-4 pt-10 pb-16 text-white">
+      <div className="bg-gradient-to-r from-brand-500 via-brand-600 to-brand-700 px-4 pt-10 pb-16 text-white">
         <div className="max-w-lg mx-auto">
           <div className="flex items-center gap-2.5 mb-5">
             <div className="w-8 h-8 rounded-lg bg-white/20 backdrop-blur flex items-center justify-center">
               <Monitor className="h-4 w-4" />
             </div>
-            <span className="text-sm font-semibold tracking-wide text-blue-100">
+            <span className="text-sm font-semibold tracking-wide text-brand-100">
               Тоног төхөөрөмж
             </span>
           </div>
@@ -182,7 +182,7 @@ function ComputerSpecContent() {
           <div className="mt-3 flex flex-wrap items-center gap-2">
             {spec.odoo_asset_barcode && (
               <div className="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur rounded-md px-3 py-1.5">
-                <span className="text-xs font-bold tracking-wider text-blue-100">
+                <span className="text-xs font-bold tracking-wider text-brand-100">
                   БАРКОД
                 </span>
                 <span className="text-sm font-semibold">
@@ -192,7 +192,7 @@ function ComputerSpecContent() {
             )}
             {spec.odoo_asset_code && (
               <div className="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur rounded-md px-3 py-1.5">
-                <span className="text-xs font-bold tracking-wider text-blue-100">
+                <span className="text-xs font-bold tracking-wider text-brand-100">
                   КОД
                 </span>
                 <span className="text-sm font-semibold">
@@ -206,7 +206,7 @@ function ComputerSpecContent() {
 
       {/* Spec card — overlaps the header */}
       <div className="px-4 -mt-8 pb-10">
-        <div className="max-w-lg mx-auto bg-white rounded-2xl shadow-lg shadow-blue-900/8 border border-gray-100 overflow-hidden">
+        <div className="max-w-lg mx-auto bg-white rounded-2xl shadow-lg shadow-brand-900/8 border border-gray-100 overflow-hidden">
           {hasAnySpec ? (
             <div className="px-5 py-2">
               {specFields.map((field, idx) => (
@@ -258,7 +258,7 @@ function ComputerSpecContent() {
             <div className="px-5 py-4 border-t border-gray-100 flex gap-3">
               <button
                 onClick={() => setEditDialogOpen(true)}
-                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-50 text-blue-700 text-sm font-semibold hover:bg-blue-100 active:bg-blue-200 transition-colors"
+                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand-50 text-brand-700 text-sm font-semibold hover:bg-brand-100 active:bg-brand-200 transition-colors"
               >
                 <Pencil className="h-4 w-4" />
                 Мэдээлэл засах

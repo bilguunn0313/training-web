@@ -23,8 +23,8 @@ export function InventoryNav({ subtitle }: { subtitle: string }) {
         >
           <ArrowLeft className="h-4 w-4" />
         </Link>
-        <div className="w-9 h-9 rounded-lg bg-emerald-50 flex items-center justify-center">
-          <Package className="h-5 w-5 text-emerald-600" />
+        <div className="w-9 h-9 rounded-control bg-brand-100 flex items-center justify-center">
+          <Package className="h-5 w-5 text-brand" strokeWidth={1.5} />
         </div>
         <div>
           <h1 className="text-xl font-semibold tracking-tight">

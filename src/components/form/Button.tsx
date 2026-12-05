@@ -18,9 +18,9 @@ export function Button({
 
   const variants = {
     primary:
-      "border-transparent text-white bg-blue-600 hover:bg-blue-700 focus:ring-blue-500",
+      "border-transparent text-white bg-brand-600 hover:bg-brand-700 focus:ring-brand-500",
     secondary:
-      "border-gray-300 text-gray-700 bg-white hover:bg-gray-50 focus:ring-blue-500",
+      "border-gray-300 text-gray-700 bg-white hover:bg-gray-50 focus:ring-brand-500",
     danger:
       "border-transparent text-white bg-red-600 hover:bg-red-700 focus:ring-red-500",
   };

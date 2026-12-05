@@ -39,13 +39,44 @@ export interface Lesson {
 export type MealSession = "breakfast" | "lunch";
 export type MealChoice = "meal_1" | "meal_2" | "both";
 
+// Цэсний 4 ангилал. 'side' = Зууш.
+export type MenuCategory = "meal_1" | "meal_2" | "side" | "drink";
+
+// 7 хоногийн цэсний нэг өдөр: ангилал бүрт нэг нүд. Хоосон нүд = "".
+export interface WeekMenuDay {
+  date: string;
+  meal_1: string;
+  meal_2: string;
+  side: string;
+  drink: string;
+}
+
+// Ээлжийн цаг, "HH:MM".
+export interface MenuShifts {
+  breakfast: { start: string; end: string };
+  lunch: { start: string; end: string };
+}
+
+// Админы засварлах 7 хоног.
+export interface WeekMenu {
+  weekStart: string;
+  today: string;
+  days: WeekMenuDay[];
+  shifts: MenuShifts;
+}
+
+// Нэвтрэлтгүй нийтийн 7 хоног. Аль 7 хоногийг харуулахыг сервер шийднэ.
+export interface PublicWeekMenu extends WeekMenu {
+  hasMenu: boolean;
+}
+
 export interface MenuItem {
   id: number;
   daily_menu_id: number;
   name: string;
   description: string | null;
   image_url: string | null;
-  item_type: "meal_1" | "meal_2" | "drink";
+  item_type: MenuCategory;
   meal_session: MealSession;
   ingredients: string | null;
   calories: number | null;

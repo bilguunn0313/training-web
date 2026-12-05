@@ -4,20 +4,17 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useUserContext } from "@/lib/userProvider";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
+import { Wordmark } from "@/components/brand/Wordmark";
 import { enrollmentAPI } from "@/lib/enrollment";
+import { ArrowRight, LogOut, BookOpen } from "lucide-react";
 import {
-  GraduationCap,
-  UtensilsCrossed,
-  ArrowRight,
-  LogOut,
-  BookOpen,
-  Thermometer,
-  // CircleGauge, — Машин картыг түр хаасан
-  Settings,
-  ClipboardList,
-  Monitor,
-  Package,
-} from "lucide-react";
+  GraduationIcon,
+  SoupIcon,
+  ThermometerIcon,
+  WarehouseIcon,
+  DashboardIcon,
+  MonitorIcon,
+} from "@/components/brand/BrandIcons";
 
 const ROLE_LABEL: Record<string, string> = {
   user: "Хэрэглэгч",
@@ -65,8 +62,12 @@ export default function HomePage() {
   return (
     <ProtectedRoute>
       <div className="min-h-screen bg-page-bg flex flex-col">
+        <header className="container mx-auto max-w-5xl px-6 pt-8">
+          <Wordmark className="text-[26px]" />
+        </header>
+
         {/* ── Main ─────────────────────────────────────────────────────── */}
-        <main className="flex-1 container mx-auto px-6 py-10 max-w-5xl">
+        <main className="flex-1 container mx-auto px-6 pt-10 pb-10 max-w-5xl">
           {/* Greeting */}
           <div className="flex items-start justify-between mb-10 animate-fade-in">
             <div>
@@ -78,7 +79,7 @@ export default function HomePage() {
                   {formatDate()}
                 </span>
               </div>
-              <h1 className="text-2xl font-bold tracking-tight">
+              <h1 className="type-h2">
                 Сайн байна уу, {user?.name ?? "..."}
               </h1>
               {enrolledCount !== null && enrolledCount > 0 && (
@@ -101,12 +102,10 @@ export default function HomePage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
             <Link
               href="/course"
-              className="group rounded-xl border border-t-2 border-t-brand-400 bg-card p-9 hover:border-brand-200 hover:border-t-brand-400 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 animate-slide-up delay-100"
+              className="group rounded-card border border-border bg-card p-9 hover:border-brand-200 hover:bg-brand-50 active:scale-[0.98] transition-[background-color,border-color,scale] duration-200 ease-out animate-slide-up delay-100"
             >
               <div className="flex items-start justify-between mb-5">
-                <div className="w-14 h-14 rounded-2xl bg-brand-50 flex items-center justify-center group-hover:scale-110 transition-transform duration-200">
-                  <GraduationCap className="h-7 w-7 text-brand-600" />
-                </div>
+                <GraduationIcon className="size-12" />
                 <ArrowRight className="h-4 w-4 text-muted-foreground opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" />
               </div>
               <h2 className="font-semibold text-lg">Сургалт</h2>
@@ -117,12 +116,10 @@ export default function HomePage() {
 
             <Link
               href="/menu"
-              className="group rounded-xl border border-t-2 border-t-orange-400 bg-card p-9 hover:border-orange-200 hover:border-t-orange-400 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 animate-slide-up delay-200"
+              className="group rounded-card border border-border bg-card p-9 hover:border-brand-200 hover:bg-brand-50 active:scale-[0.98] transition-[background-color,border-color,scale] duration-200 ease-out animate-slide-up delay-200"
             >
               <div className="flex items-start justify-between mb-5">
-                <div className="w-14 h-14 rounded-2xl bg-orange-50 flex items-center justify-center group-hover:scale-110 transition-transform duration-200">
-                  <UtensilsCrossed className="h-7 w-7 text-orange-600" />
-                </div>
+                <SoupIcon className="size-12" />
                 <ArrowRight className="h-4 w-4 text-muted-foreground opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" />
               </div>
               <h2 className="font-semibold text-lg">Хоолны цэс</h2>
@@ -133,12 +130,10 @@ export default function HomePage() {
 
             <Link
               href="/temperature"
-              className="group rounded-xl border border-t-2 border-t-cyan-400 bg-card p-9 hover:border-cyan-200 hover:border-t-cyan-400 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 animate-slide-up delay-300"
+              className="group rounded-card border border-border bg-card p-9 hover:border-brand-200 hover:bg-brand-50 active:scale-[0.98] transition-[background-color,border-color,scale] duration-200 ease-out animate-slide-up delay-300"
             >
               <div className="flex items-start justify-between mb-5">
-                <div className="w-14 h-14 rounded-2xl bg-cyan-50 flex items-center justify-center group-hover:scale-110 transition-transform duration-200">
-                  <Thermometer className="h-7 w-7 text-cyan-600" />
-                </div>
+                <ThermometerIcon className="size-12" />
                 <ArrowRight className="h-4 w-4 text-muted-foreground opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" />
               </div>
               <h2 className="font-semibold text-lg">Температур</h2>
@@ -150,11 +145,11 @@ export default function HomePage() {
             {/* Машин — түр хаасан
             <Link
               href="/tire-condition"
-              className="group rounded-xl border border-t-2 border-t-amber-400 bg-card p-9 hover:border-amber-200 hover:border-t-amber-400 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 animate-slide-up delay-400"
+              className="group rounded-card border border-border bg-card p-9 hover:border-brand-200 hover:bg-brand-50 active:scale-[0.98] transition-[background-color,border-color,scale] duration-200 ease-out animate-slide-up delay-400"
             >
               <div className="flex items-start justify-between mb-5">
-                <div className="w-14 h-14 rounded-2xl bg-amber-50 flex items-center justify-center group-hover:scale-110 transition-transform duration-200">
-                  <CircleGauge className="h-7 w-7 text-amber-600" />
+                <div className="w-14 h-14 rounded-control bg-brand-100 flex items-center justify-center">
+                  <CircleGauge className="h-7 w-7 text-brand" strokeWidth={1.5} />
                 </div>
                 <ArrowRight className="h-4 w-4 text-muted-foreground opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" />
               </div>
@@ -170,12 +165,10 @@ export default function HomePage() {
               user?.role === "chief") && (
               <Link
                 href="/inventory"
-                className="group rounded-xl border border-t-2 border-t-emerald-400 bg-card p-9 hover:border-emerald-200 hover:border-t-emerald-400 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 animate-slide-up delay-500"
+                className="group rounded-card border border-border bg-card p-9 hover:border-brand-200 hover:bg-brand-50 active:scale-[0.98] transition-[background-color,border-color,scale] duration-200 ease-out animate-slide-up delay-500"
               >
                 <div className="flex items-start justify-between mb-5">
-                  <div className="w-14 h-14 rounded-2xl bg-emerald-50 flex items-center justify-center group-hover:scale-110 transition-transform duration-200">
-                    <Package className="h-7 w-7 text-emerald-600" />
-                  </div>
+                  <WarehouseIcon className="size-12" />
                   <ArrowRight className="h-4 w-4 text-muted-foreground opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" />
                 </div>
                 <h2 className="font-semibold text-lg">Хүнсний нөөц</h2>
@@ -188,12 +181,10 @@ export default function HomePage() {
             {user?.role === "admin" && (
               <Link
                 href="/admin/dashboard"
-                className="group rounded-xl border border-t-2 border-t-purple-400 bg-card p-9 hover:border-purple-200 hover:border-t-purple-400 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 animate-slide-up delay-500"
+                className="group rounded-card border border-border bg-card p-9 hover:border-brand-200 hover:bg-brand-50 active:scale-[0.98] transition-[background-color,border-color,scale] duration-200 ease-out animate-slide-up delay-500"
               >
                 <div className="flex items-start justify-between mb-5">
-                  <div className="w-14 h-14 rounded-2xl bg-purple-50 flex items-center justify-center group-hover:scale-110 transition-transform duration-200">
-                    <Settings className="h-7 w-7 text-purple-600" />
-                  </div>
+                  <DashboardIcon className="size-12" />
                   <ArrowRight className="h-4 w-4 text-muted-foreground opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" />
                 </div>
                 <h2 className="font-semibold text-lg">Админ хэсэг</h2>
@@ -206,12 +197,10 @@ export default function HomePage() {
             {user?.role === "admin" && (
               <Link
                 href="/computer-assets"
-                className="group rounded-xl border border-t-2 border-t-teal-400 bg-card p-9 hover:border-teal-200 hover:border-t-teal-400 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 animate-slide-up delay-700"
+                className="group rounded-card border border-border bg-card p-9 hover:border-brand-200 hover:bg-brand-50 active:scale-[0.98] transition-[background-color,border-color,scale] duration-200 ease-out animate-slide-up delay-700"
               >
                 <div className="flex items-start justify-between mb-5">
-                  <div className="w-14 h-14 rounded-2xl bg-teal-50 flex items-center justify-center group-hover:scale-110 transition-transform duration-200">
-                    <Monitor className="h-7 w-7 text-teal-600" />
-                  </div>
+                  <MonitorIcon className="size-12" />
                   <ArrowRight className="h-4 w-4 text-muted-foreground opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" />
                 </div>
                 <h2 className="font-semibold text-lg">МАБТТАX үзлэг</h2>
@@ -225,7 +214,7 @@ export default function HomePage() {
 
         {/* ── Footer ───────────────────────────────────────────────────── */}
         <footer className="py-4 px-6 flex items-center justify-center gap-1.5 text-xs text-muted-foreground border-t">
-          <GraduationCap className="h-3.5 w-3.5" />© {new Date().getFullYear()}{" "}
+          © {new Date().getFullYear()}{" "}
           Cosmo
         </footer>
       </div>

@@ -28,13 +28,13 @@ function ScanPageContent() {
   };
 
   return (
-    <div className="min-h-svh flex flex-col items-center justify-center bg-gradient-to-br from-slate-50 via-blue-50/40 to-slate-50 px-4">
+    <div className="min-h-svh flex flex-col items-center justify-center bg-gradient-to-br from-slate-50 via-brand-50/40 to-slate-50 px-4">
       <div className="w-full max-w-md text-center">
-        <div className="w-20 h-20 rounded-2xl bg-blue-100 flex items-center justify-center mx-auto mb-6">
+        <div className="w-20 h-20 rounded-2xl bg-brand-100 flex items-center justify-center mx-auto mb-6">
           {redirecting ? (
-            <Loader2 className="h-10 w-10 text-blue-600 animate-spin" />
+            <Loader2 className="h-10 w-10 text-brand-600 animate-spin" />
           ) : (
-            <ScanLine className="h-10 w-10 text-blue-600" />
+            <ScanLine className="h-10 w-10 text-brand-600" />
           )}
         </div>
 
@@ -54,7 +54,7 @@ function ScanPageContent() {
             value={value}
             onChange={(e) => setValue(e.target.value)}
             onBlur={() => setTimeout(() => inputRef.current?.focus(), 100)}
-            className="w-full text-center text-lg font-mono tracking-wider px-4 py-3 rounded-xl border-2 border-blue-200 bg-white focus:border-blue-500 focus:outline-none"
+            className="w-full text-center text-lg font-mono tracking-wider px-4 py-3 rounded-xl border-2 border-brand-200 bg-white focus:border-brand-500 focus:outline-none"
             placeholder="..."
             disabled={redirecting}
           />

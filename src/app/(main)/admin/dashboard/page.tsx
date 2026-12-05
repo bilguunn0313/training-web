@@ -55,29 +55,29 @@ export default function AdminDashboardPage() {
           title="Total Users"
           value={data?.totalUsers || 0}
           icon={Users}
-          iconBgColor="bg-blue-100"
-          iconColor="text-blue-600"
+          iconBgColor="bg-brand-100"
+          iconColor="text-brand"
         />
         <StatsCard
           title="Total Courses"
           value={data?.totalCourses || 0}
           icon={BookOpen}
-          iconBgColor="bg-green-100"
-          iconColor="text-green-600"
+          iconBgColor="bg-brand-100"
+          iconColor="text-brand"
         />
         <StatsCard
           title="Total Lessons"
           value={data?.totalLessons || 0}
           icon={Video}
-          iconBgColor="bg-purple-100"
-          iconColor="text-purple-600"
+          iconBgColor="bg-brand-100"
+          iconColor="text-brand"
         />
         <StatsCard
           title="Total Subjects"
           value={data?.totalSubjects || 0}
           icon={FolderOpen}
-          iconBgColor="bg-orange-100"
-          iconColor="text-orange-600"
+          iconBgColor="bg-brand-100"
+          iconColor="text-brand"
         />
       </div>
 

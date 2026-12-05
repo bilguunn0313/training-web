@@ -319,8 +319,8 @@ export default function TireConditionPage() {
             >
               <ArrowLeft className="h-4 w-4" />
             </Link>
-            <div className="w-9 h-9 rounded-lg bg-amber-50 flex items-center justify-center">
-              <CircleGauge className="h-5 w-5 text-amber-600" />
+            <div className="w-9 h-9 rounded-control bg-brand-100 flex items-center justify-center">
+              <CircleGauge className="h-5 w-5 text-brand" strokeWidth={1.5} />
             </div>
             <div>
               <h1 className="text-xl font-semibold tracking-tight">
@@ -338,7 +338,7 @@ export default function TireConditionPage() {
               <Button
                 size="sm"
                 onClick={openCreateVehicleDialog}
-                className="border-blue-200 text-blue-700 hover:bg-blue-50 hover:text-blue-800"
+                className="border-brand-200 text-brand-700 hover:bg-brand-50 hover:text-brand-800"
                 variant="outline"
               >
                 <Truck className="h-4 w-4 mr-1" />
@@ -446,7 +446,7 @@ export default function TireConditionPage() {
           <DialogContent className="sm:max-w-[720px] max-h-[90vh] overflow-y-auto">
             <DialogHeader>
               <DialogTitle className="flex items-center gap-2">
-                <Truck className="h-5 w-5 text-blue-600" />
+                <Truck className="h-5 w-5 text-brand-600" />
                 {editingVehicle
                   ? "Тээврийн хэрэгсэл засах"
                   : "Тээврийн хэрэгсэл бүртгэх"}
@@ -468,7 +468,7 @@ export default function TireConditionPage() {
                         transition-all duration-200 whitespace-nowrap
                         ${
                           isActive
-                            ? "bg-blue-600 text-white shadow-sm"
+                            ? "bg-brand-600 text-white shadow-sm"
                             : "text-muted-foreground hover:bg-muted hover:text-foreground"
                         }
                       `}
@@ -719,7 +719,7 @@ export default function TireConditionPage() {
                 <Button
                   onClick={handleSaveVehicle}
                   disabled={savingVehicle}
-                  className="bg-blue-600 hover:bg-blue-700"
+                  className="bg-brand-600 hover:bg-brand-700"
                 >
                   {savingVehicle && (
                     <Loader2 className="h-4 w-4 animate-spin mr-1" />

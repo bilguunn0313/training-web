@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { ArrowLeft, Save } from "lucide-react";
+import { ArrowLeft, Save, Lightbulb } from "lucide-react";
 import { toast } from "sonner";
 import { PdfUploadZone } from "@/components/lesson/PdfUploadZone";
 import { courseAPI } from "@/lib/course";
@@ -306,9 +306,10 @@ export default function CreateEditLessonPage() {
                 {/* Note about PDFs */}
                 {!isEdit && (
                   <div className="bg-brand-50 border border-brand-200 rounded-lg p-4">
-                    <p className="text-sm text-brand-800">
-                      💡 <strong>Анхаар:</strong> Хичээл үүсгэсний дараа PDF
-                      материал нэмэх боломжтой болно
+                    <p className="flex gap-2 text-sm text-brand-800">
+                      <Lightbulb className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden />
+                      <span><strong>Анхаар:</strong> Хичээл үүсгэсний дараа PDF
+                      материал нэмэх боломжтой болно</span>
                     </p>
                   </div>
                 )}

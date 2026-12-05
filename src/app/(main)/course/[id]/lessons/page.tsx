@@ -9,7 +9,7 @@ import { useUserContext } from "@/lib/userProvider";
 import { courseAPI } from "@/lib/course";
 import { lessonAPI } from "@/lib/lesson";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Plus, Video } from "lucide-react";
+import { ArrowLeft, Plus, Video, Lightbulb } from "lucide-react";
 import { toast } from "sonner";
 import { DraggableLessonList } from "@/components/lesson/DraggableLessonList";
 import { CreateEditLessonDialog } from "@/components/lesson/CreateEditLessonDialog";
@@ -191,9 +191,10 @@ export default function ManageLessonsPage() {
               ) : (
                 <div className="space-y-4">
                   <div className="bg-brand-50 border border-brand-200 rounded-lg p-4 mb-4">
-                    <p className="text-sm text-brand-800">
-                      💡 <strong>Зөвлөгөө:</strong> Хичээлүүдийг чирж дарааллыг
-                      өөрчлөх боломжтой
+                    <p className="flex gap-2 text-sm text-brand-800">
+                      <Lightbulb className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden />
+                      <span><strong>Зөвлөгөө:</strong> Хичээлүүдийг чирж дарааллыг
+                      өөрчлөх боломжтой</span>
                     </p>
                   </div>
 

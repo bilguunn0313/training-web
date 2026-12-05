@@ -140,7 +140,7 @@ export default function AdminLessonsPage() {
         <div className="flex gap-2">
           {/* <button
             onClick={() => handleEdit(lesson)}
-            className="p-1 text-blue-600 hover:text-blue-800 hover:bg-blue-50 rounded"
+            className="p-1 text-brand-600 hover:text-brand-800 hover:bg-brand-50 rounded"
             title="Edit lesson"
           >
             <Pencil className="w-4 h-4" />

@@ -10,6 +10,19 @@ const api = axios.create({
 
 let isRedirecting = false;
 
+/**
+ * Нэвтрэлтгүй хуудас эсэх. menu.* subdomain дээр зам нь "/" байж болно
+ * (middleware rewrite хийдэг) тул host-оор ч шалгана.
+ */
+function isPublicPage(): boolean {
+  const { hostname, pathname } = window.location;
+  return (
+    hostname.startsWith("menu.") ||
+    pathname === "/menu" ||
+    pathname.startsWith("/kiosk")
+  );
+}
+
 // Request interceptor - Add token to all requests
 api.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
@@ -37,6 +50,14 @@ api.interceptors.response.use(
     if (status === 401 && typeof window !== "undefined") {
       const currentPath = window.location.pathname;
       const isLoginRequest = url?.includes("/auth/login");
+
+      // Нэвтрэлтгүй хуудас (нийтийн цэс) дээр хугацаа нь дууссан token
+      // байвал зөвхөн цэвэрлэнэ — /login руу шидвэл цэс харах боломжгүй болно.
+      if (isPublicPage()) {
+        localStorage.removeItem("token");
+        localStorage.removeItem("currentUser");
+        return Promise.reject(error);
+      }
 
       // Only auto-logout if NOT on login page and NOT a login request
       if (!isRedirecting && currentPath !== "/login" && !isLoginRequest) {
