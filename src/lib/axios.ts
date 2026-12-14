@@ -12,7 +12,7 @@ let isRedirecting = false;
 
 /**
  * Нэвтрэлтгүй хуудас эсэх. menu.* subdomain дээр зам нь "/" байж болно
- * (middleware rewrite хийдэг) тул host-оор ч шалгана.
+ * (proxy.ts rewrite хийдэг) тул host-оор ч шалгана.
  */
 function isPublicPage(): boolean {
   const { hostname, pathname } = window.location;

@@ -12,6 +12,11 @@ import { Input } from "@/components/ui/input";
 import { Loader2 } from "lucide-react";
 import { LogoMark } from "@/components/brand/LogoMark";
 import { Wordmark } from "@/components/brand/Wordmark";
+import {
+  TodayMenuCard,
+  TodayMenuPanel,
+} from "@/components/menu/LoginTodayMenu";
+import { usePublicTodayMenu } from "@/hooks/useMenu";
 import { UseFormReturn } from "react-hook-form";
 
 interface LoginFormProps {
@@ -21,8 +26,11 @@ interface LoginFormProps {
 }
 
 export function LoginForm({ form, onSubmit, className }: LoginFormProps) {
+  // Цэсгүй, ачаалж байгаа эсвэл алдаатай бол null — ердийн лого гарна.
+  const { data: todayMenu } = usePublicTodayMenu();
+
   return (
-    <div className={cn("flex flex-col gap-6", className)}>
+    <div className={cn("flex flex-col gap-4", className)}>
       <Card className="overflow-hidden p-0 ">
         <CardContent className="grid p-0 md:grid-cols-2">
           <form onSubmit={form.handleSubmit(onSubmit)} className="p-6 md:p-8">
@@ -94,12 +102,18 @@ export function LoginForm({ form, onSubmit, className }: LoginFormProps) {
               </Field>
             </FieldGroup>
           </form>
-          <div className="relative hidden md:flex items-center justify-center overflow-hidden p-10 bg-brand-500">
-            <LogoMark className="pointer-events-none absolute -right-16 -bottom-14 w-72 text-white/[0.06]" />
-            <Wordmark className="relative text-[44px] text-white" />
-          </div>
+          {todayMenu ? (
+            <TodayMenuPanel menu={todayMenu} />
+          ) : (
+            <div className="relative hidden md:flex items-center justify-center overflow-hidden p-10 bg-brand-500">
+              <LogoMark className="pointer-events-none absolute -right-16 -bottom-14 w-72 text-white/[0.06]" />
+              <Wordmark className="relative text-[44px] text-white" />
+            </div>
+          )}
         </CardContent>
       </Card>
+      {/* Формын ДООР: fetch дууссаны дараа гарч ирэхэд оролтын талбарууд хөдлөхгүй. */}
+      {todayMenu && <TodayMenuCard menu={todayMenu} />}
     </div>
   );
 }

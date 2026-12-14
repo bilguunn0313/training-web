@@ -3,7 +3,7 @@ import { PublicWeekMenu } from "@/components/menu/PublicWeekMenu";
 
 // Нийтийн хоолны цэс — НЭВТРЭЛТГҮЙ (ProtectedRoute байхгүй).
 // Интернэтэд нээлттэй боловч хайлтын системд гаргахгүй.
-// menu.* subdomain-ийн бүх зам энэ хуудас руу rewrite хийгддэг (middleware.ts).
+// menu.* subdomain-ийн бүх зам энэ хуудас руу rewrite хийгддэг (proxy.ts).
 
 export const metadata: Metadata = {
   title: "Хоолны цэс — Космо",

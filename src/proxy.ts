@@ -21,21 +21,26 @@ const KIOSK_PATH = "/kiosk";
 /** menu.* subdomain-ийн харуулах хуудас. */
 const MENU_HOST_PATH = PUBLIC_MENU_PATH;
 
-// Өргөтгөлтэй зам = статик файл (зураг, лого, шрифт). Эдгээрийг хөндөхгүй.
-// Энэ шалгалтыг matcher-ийн оронд энд хийсэн: matcher нь МӨР бөгөөд доторх
-// ташуу зураас амархан алдагддаг, regex литерал найдвартай.
-const STATIC_FILE = /\.[a-zA-Z0-9]+$/;
+// Дээд түвшний нийтийн файл (public/-ийн лого, app/icon.svg, apple-icon.png).
+// Эдгээрийг хөндөхгүй. Шрифт, JS нь /_next/ дотор тул matcher алгасна.
+//
+// ЗӨВХӨН нэг сегмент: өмнө нь аль ч өргөтгөлтэй замыг өнгөрөөдөг байсан тул
+// "/course/1.a" шиг замыг dynamic route хүлээн авч, дотоод хуудас menu.*
+// дээр гарчихдаг байв. public/-д дэд хавтас нэмбэл энд тусгах хэрэгтэй.
+//
+// matcher-ийн оронд энд шалгасан: matcher нь МӨР бөгөөд доторх ташуу зураас
+// амархан алдагддаг, regex литерал найдвартай.
+const ROOT_FILE = /^\/[^/]+\.[a-zA-Z0-9]+$/;
 
-/** Локал хөгжүүлэлтэд subdomain байхгүй тул /kiosk-ийг шууд туршиж болно. */
-function isLocalHost(host: string): boolean {
-  return host.startsWith("localhost") || host.startsWith("127.0.0.1");
-}
+// Локал хөгжүүлэлтэд subdomain байхгүй тул /kiosk-ийг шууд туршиж болно.
+// Host толгойд итгэхгүй: клиент "Host: localhost" гэж хуурамчаар илгээж чадна.
+const IS_DEV = process.env.NODE_ENV !== "production";
 
-export function middleware(req: NextRequest) {
+export function proxy(req: NextRequest) {
   const host = req.headers.get("host") ?? "";
   const { pathname } = req.nextUrl;
 
-  if (STATIC_FILE.test(pathname)) return NextResponse.next();
+  if (ROOT_FILE.test(pathname)) return NextResponse.next();
 
   if (host.startsWith(MENU_HOST_PREFIX)) {
     if (pathname === MENU_HOST_PATH) return NextResponse.next();
@@ -46,7 +51,7 @@ export function middleware(req: NextRequest) {
     return NextResponse.rewrite(url);
   }
 
-  if (pathname.startsWith(KIOSK_PATH) && !isLocalHost(host)) {
+  if (pathname.startsWith(KIOSK_PATH) && !IS_DEV) {
     const url = req.nextUrl.clone();
     url.pathname = "/";
     url.search = "";

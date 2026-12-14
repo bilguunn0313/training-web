@@ -11,11 +11,13 @@ import { z } from "zod";
 import { LoginForm } from "@/components/LoginForm";
 
 const loginSchema = z.object({
-  email: z.string().min(1, "Username or email is required"),
-  password: z.string().min(1, "Password is required"),
+  email: z.string().min(1, "Имэйл хаягаа оруулна уу"),
+  password: z.string().min(1, "Нууц үгээ оруулна уу"),
 });
 
 type LoginFormData = z.infer<typeof loginSchema>;
+
+const LOGIN_FAILED = "Нэвтэрч чадсангүй. Имэйл, нууц үгээ шалгана уу.";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -44,7 +46,7 @@ export default function LoginPage() {
       const response = await authAPI.login(data.email, data.password);
 
       if (!response.success) {
-        throw new Error(response.message || "Login failed");
+        throw new Error(response.message || LOGIN_FAILED);
       }
 
       // Store token and user
@@ -59,18 +61,23 @@ export default function LoginPage() {
     } catch (err) {
       if (err instanceof AxiosError) {
         form.setError("root", {
-          message: err.response?.data?.message || "Login failed",
+          // Хариу огт ирээгүй = сүлжээ/сервер унасан, нууц үг буруу биш.
+          message: err.response
+            ? err.response.data?.message || LOGIN_FAILED
+            : "Сервертэй холбогдож чадсангүй. Дахин оролдоно уу.",
         });
       } else if (err instanceof Error) {
         form.setError("root", { message: err.message });
       } else {
-        form.setError("root", { message: "Something went wrong" });
+        form.setError("root", { message: "Алдаа гарлаа. Дахин оролдоно уу." });
       }
     }
   };
 
   return (
-    <div className="bg-muted flex min-h-svh flex-col items-center justify-center p-6 md:p-10">
+    // Утсан дээр дээрээс эхэлнэ: доор цэсний карт хожуу гарч ирэхэд (мөн
+    // дэлгэцийн гар нээгдэхэд) голлуулсан форм үсрэхгүй.
+    <div className="bg-muted flex min-h-svh flex-col items-center justify-start p-6 pt-12 md:justify-center md:p-10">
       <div className="w-full max-w-sm md:max-w-4xl">
         <LoginForm form={form} onSubmit={onSubmit} />
       </div>

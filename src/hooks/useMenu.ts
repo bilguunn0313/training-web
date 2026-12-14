@@ -7,6 +7,7 @@ import {
   WeekMenuDay,
 } from "@/types/schema.types";
 import { menuAPI, publicMenuAPI } from "@/lib/menu";
+import { pickTodayMenu } from "@/lib/menu-config";
 
 export function useTodayMenu() {
   const query = useQuery({
@@ -126,6 +127,24 @@ export function usePublicWeekMenu() {
     refetchInterval: 5 * 60_000,
     refetchOnWindowFocus: true,
     retry: 1,
+  });
+}
+
+/**
+ * Login хуудасны өнөөдрийн цэс. Нийтийн 7 хоногтой ижил кэш.
+ * Алдаа гарвал дахин оролдохгүй — login-ийг хэзээ ч саатуулах ёсгүй, лого л гарна.
+ * Оффисын компьютер login дээр шөнөжин нээлттэй үлдэж болно: өдөр солигдох,
+ * админ засах үед хуучин цэс "өнөөдрийнх" болж харагдахгүйн тулд дахин татна.
+ */
+export function usePublicTodayMenu() {
+  return useQuery({
+    queryKey: ["public-week-menu"],
+    queryFn: publicMenuAPI.getWeek,
+    staleTime: 60_000,
+    refetchInterval: 5 * 60_000,
+    refetchOnWindowFocus: true,
+    retry: false,
+    select: pickTodayMenu,
   });
 }
 

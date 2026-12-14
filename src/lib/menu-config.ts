@@ -1,5 +1,10 @@
 import { CookingPot, Layers, Soup, Sunrise, UtensilsCrossed } from "lucide-react";
-import { MealChoice, MealSession, MenuCategory } from "@/types/schema.types";
+import {
+  MealChoice,
+  MealSession,
+  MenuCategory,
+  PublicWeekMenu,
+} from "@/types/schema.types";
 
 // Хоолны сешн ба порцын сонголтын нийтлэг тохиргоо.
 // Kiosk болон /menu хуудас хоёулаа үүнийг ашиглана — шошго зөрөхөөс сэргийлнэ.
@@ -158,6 +163,43 @@ export const WEEK_CATEGORIES: { key: MenuCategory; label: string }[] = [
 /** Даваагаас Баасан хүртэл — 7 хоногийн days массивын индекстэй ижил дараалал. */
 export const WEEKDAY_NAMES = ["Даваа", "Мягмар", "Лхагва", "Пүрэв", "Баасан"];
 
+const SHORT_CATEGORY_LABEL: Record<MenuCategory, string> = {
+  meal_1: "1-р",
+  meal_2: "2-р",
+  side: "Зууш",
+  drink: "Уух",
+};
+
+export interface TodayMenu {
+  weekday: string;
+  date: string;
+  /** Зөвхөн бөглөсөн ангилал, WEEK_CATEGORIES-ийн дарааллаар. */
+  lines: { key: MenuCategory; label: string; short: string; dish: string }[];
+}
+
+/**
+ * Нийтийн 7 хоногоос өнөөдрийн цэс (login хуудсанд).
+ *
+ * Амралтын өдөр (өнөөдөр 7 хоногт байхгүй) эсвэл бүх нүд хоосон бол null —
+ * тэр үед login хуудас ердийн логогоо харуулна.
+ */
+export function pickTodayMenu(week: PublicWeekMenu): TodayMenu | null {
+  if (!week.hasMenu) return null;
+  const index = week.days.findIndex((d) => d.date === week.today);
+  if (index < 0) return null;
+
+  const day = week.days[index];
+  const lines = WEEK_CATEGORIES.filter((c) => day[c.key]?.trim()).map((c) => ({
+    key: c.key,
+    label: c.label,
+    short: SHORT_CATEGORY_LABEL[c.key],
+    dish: day[c.key].trim(),
+  }));
+  if (lines.length === 0) return null;
+
+  return { weekday: WEEKDAY_NAMES[index], date: week.today, lines };
+}
+
 /** "YYYY-MM-DD" → локал цагийн Date (UTC-ээр задлахгүй). */
 function parseDate(date: string): Date {
   const [y, m, d] = date.split("-").map(Number);
@@ -209,7 +251,7 @@ export function formatShortDate(date: string): string {
 /**
  * Үндсэн сайтын холбоос.
  *
- * menu.* subdomain дээр middleware бүх замыг нийтийн цэс рүү rewrite хийдэг
+ * menu.* subdomain дээр proxy.ts бүх замыг нийтийн цэс рүү rewrite хийдэг
  * тул "/login" гэх мэт зам тэнд ажиллахгүй — үндсэн домэйн руу заана.
  * Зөвхөн browser дээр (useEffect дотор) дуудна.
  */
